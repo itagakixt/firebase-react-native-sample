@@ -3,6 +3,21 @@
  * https://github.com/davideast/firebase-react-native-sample
  */
 'use strict';
+/*  import React, { Component } from 'react'
+import { StyleSheet, Platform } from 'react-native' */
+import Icon from 'react-native-vector-icons/MaterialIcons'
+import colors from 'HSColors'
+import fonts from 'HSFonts'
+
+import Home from './home/HomeNav'
+import About from './about/AboutRootContainer'
+import Contact from './contact/ContactRootContainer'
+import Pricing from './pricing/PricingRootContainer'
+import More from './more/MoreRootContainer'
+
+import { Tabs, Tab } from 'react-native-elements'
+
+/* let styles = {} */
 
 import React, { Component } from 'react';
 import {
@@ -11,6 +26,7 @@ import {
   Text,
   View,
   TouchableHighlight,
+  Platform,
   Alert,
 } from 'react-native';
 import Prompt from 'react-native-prompt';
@@ -23,14 +39,20 @@ import styles from './styles.js';
 
 // Initialize Firebase
 const firebaseConfig = {
+  apiKey: "AIzaSyBzVQgHGnbOQJD4oUuymmTDoSxgXPwUOkk",
+  authDomain: "rera02h.firebaseapp.com",
+  databaseURL: "https://rera02h.firebaseio.com",
+  storageBucket: "rhttps://rera02h.firebaseio.com",
+};
+/* const firebaseConfig = {
   apiKey: "AIzaSyC3ebdIS2Hyt0QDL7A4_QJC0Nuu6lK6jUE",
   authDomain: "firereactbasenative.firebaseapp.com",
   databaseURL: "https://firereactbasenative.firebaseio.com",
   storageBucket: "",
-};
+}; */
 const firebaseApp = firebase.initializeApp(firebaseConfig);
 
-class FirebaseReactNativeSample extends Component {
+class Rera extends Component {
 
   constructor(props) {
     super(props);
@@ -74,7 +96,7 @@ class FirebaseReactNativeSample extends Component {
     return (
       <View style={styles.container}>
 
-        <StatusBar title="Grocery List" />
+        <StatusBar title="Rera Grocery List" />
 
         <ListView
           dataSource={this.state.dataSource}
@@ -137,4 +159,4 @@ class FirebaseReactNativeSample extends Component {
 
 }
 
-module.exports = FirebaseReactNativeSample;
+module.exports = Rera;
