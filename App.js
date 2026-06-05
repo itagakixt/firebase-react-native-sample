@@ -135,7 +135,12 @@ class Rera extends Component {
   _addItem(text) {
     console.log(`Add New Item: ${text}`);
     if (text) {
-      this.itemsRef.push({ title: text });
+      try {
+        this.itemsRef.push({ title: text });
+      } catch (error) {
+        console.error('Failed to add item:', error.message);
+        Alert.alert('Error', 'Could not add item. Please try again.');
+      }
     }
   }
 
